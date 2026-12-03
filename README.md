@@ -82,6 +82,16 @@ console.log( toAnsi.getTextFromHex("Hello you!", {fg: "#FFCCFF", bg: "#DD00FF", 
 <br/>
 ---
 
+### Omit generated spaces
+
+Set `noPadding: true` with `getTextFromColor`, `getTextFromRgb`, `getTextFromHsl`,
+or `getTextFromHex` to omit the spaces and cursor movement added by formatting.
+Any whitespace in your input is preserved.
+
+```js
+console.log(toAnsi.getTextFromColor("Hello", {fg: "yellow", noPadding: true}));
+```
+
 ### getTextFromColor
 
 All call below are valid 

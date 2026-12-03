@@ -32,6 +32,7 @@
  * @property {boolean|null} [isUnderline]
  * @property {boolean|null} [isBold]
  * @property {boolean|null} [isReversed]
+ * @property {boolean} [noPadding] Omit generated spaces and cursor movement
  */
 
 // ----------------------------------------
@@ -498,7 +499,8 @@ function getTextFromAnsi(text, {
     bg,
     isUnderline = false,
     isBold = false,
-    isReversed = false
+    isReversed = false,
+    noPadding = false
 })
 {
     let modified = false;
@@ -539,6 +541,12 @@ function getTextFromAnsi(text, {
         return text;
     }
 
+    if (noPadding)
+    {
+        const style = prefix.replaceAll(" " + backward, "").replaceAll(backward, "");
+        return style + text + RESET.replace(backward, "");
+    }
+
     return prefix + text + RESET;
 }
 
@@ -548,7 +556,8 @@ function getTextFromRgb(text, {
     bg = {},
     isUnderline = false,
     isBold = false,
-    isReversed = false
+    isReversed = false,
+    noPadding = false
 })
 {
     if (fg)
@@ -561,7 +570,7 @@ function getTextFromRgb(text, {
         bg = fromRgb({...bg}, false);
     }
 
-    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed});
+    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed, noPadding});
 }
 
 /**
@@ -579,7 +588,8 @@ function getTextFromHsl(text, {
     bg = {},
     isUnderline = false,
     isBold = false,
-    isReversed = false
+    isReversed = false,
+    noPadding = false
 })
 {
     if (fg)
@@ -592,7 +602,7 @@ function getTextFromHsl(text, {
         bg = fromHsl({...bg}, false);
     }
 
-    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed});
+    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed, noPadding});
 }
 
 function getTextFromHex(text, {
@@ -600,7 +610,8 @@ function getTextFromHex(text, {
     bg = "",
     isUnderline = false,
     isBold = false,
-    isReversed = false
+    isReversed = false,
+    noPadding = false
 })
 {
     if (fg)
@@ -613,7 +624,7 @@ function getTextFromHex(text, {
         bg = fromHexa(bg, false);
     }
 
-    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed});
+    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed, noPadding});
 }
 
 /**
@@ -634,7 +645,8 @@ function getTextFromColor(text, props = null)
         bg = "",
         isUnderline = false,
         isBold = false,
-        isReversed = false
+        isReversed = false,
+        noPadding = false
     } = props;
 
     if (fg)
@@ -647,7 +659,7 @@ function getTextFromColor(text, props = null)
         bg = fromColor(bg, false);
     }
 
-    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed});
+    return getTextFromAnsi(text, {fg, bg, isUnderline, isBold, isReversed, noPadding});
 }
 
 // ----------------------------------------

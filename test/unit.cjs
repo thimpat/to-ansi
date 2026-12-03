@@ -10,6 +10,25 @@ chai.use(chaiAlmost());
 
 describe("The module", () =>
 {
+    it("omits generated padding while preserving styles and input whitespace", () =>
+    {
+        const text = " Hello ";
+        const cases = [
+            [getTextFromColor, {fg: "white", bg: "white"}],
+            [getTextFromRgb, {fg: {red: 255, green: 255, blue: 255}, bg: {red: 255, green: 255, blue: 255}}],
+            [getTextFromHsl, {fg: {hue: 1 / 6, saturation: 1, lightness: 1}, bg: {hue: 1 / 6, saturation: 1, lightness: 1}}],
+            [getTextFromHex, {fg: "#ffffff", bg: "#ffffff"}]
+        ];
+
+        for (const [format, colors] of cases)
+        {
+            const options = {...colors, isBold: true};
+            expect(format(text, {...options, noPadding: true})).to.equal("\x1b[38;5;231m\x1b[48;5;231m\x1b[1m" + text + "\x1b[0m");
+            expect(format(text, options)).to.equal("\x1b[38;5;231m \x1b[1D\x1b[48;5;231m \x1b[1D\x1b[1m\x1b[1D" + text + "\x1b[0m\x1b[1D");
+        }
+        expect(getTextFromColor(text, {noPadding: true})).to.equal(text);
+    });
+
     describe("#hue2rgb", () =>
     {
         it("should return a 235 when the input is a level of grey", function ()
