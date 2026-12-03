@@ -1,6 +1,6 @@
 {
   "name": "to-ansi",
-  "version": "1.4.4",
+  "version": "1.5.0",
   "description": "Convert HTML, RGB or HSL to ANSI",
   "main": "index.mjs",
   "module": "index.mjs",
