@@ -26,12 +26,13 @@ export function fromHsl({ hue, saturation, lightness }: HSLType, isForeground: b
  * @returns {string}
  */
 export function fromColor(okayColor: string | any, isForeground?: boolean): string;
-export function getTextFromRgb(text: any, { fg, bg, isUnderline, isBold, isReversed }: {
+export function getTextFromRgb(text: any, { fg, bg, isUnderline, isBold, isReversed, noPadding }: {
     fg?: {};
     bg?: {};
     isUnderline?: boolean;
     isBold?: boolean;
     isReversed?: boolean;
+    noPadding?: boolean;
 }): any;
 /**
  *
@@ -43,19 +44,21 @@ export function getTextFromRgb(text: any, { fg, bg, isUnderline, isBold, isRever
  * @param isReversed
  * @returns {*}
  */
-export function getTextFromHsl(text: any, { fg, bg, isUnderline, isBold, isReversed }: {
+export function getTextFromHsl(text: any, { fg, bg, isUnderline, isBold, isReversed, noPadding }: {
     fg?: {};
     bg?: {};
     isUnderline?: boolean;
     isBold?: boolean;
     isReversed?: boolean;
+    noPadding?: boolean;
 }): any;
-export function getTextFromHex(text: any, { fg, bg, isUnderline, isBold, isReversed }: {
+export function getTextFromHex(text: any, { fg, bg, isUnderline, isBold, isReversed, noPadding }: {
     fg?: string;
     bg?: string;
     isUnderline?: boolean;
     isBold?: boolean;
     isReversed?: boolean;
+    noPadding?: boolean;
 }): any;
 /**
  * Return colorized text based on given value
@@ -151,4 +154,6 @@ export type ColorPropType = {
     isUnderline?: boolean | null;
     isBold?: boolean | null;
     isReversed?: boolean | null;
+    /** Omit generated spaces and cursor movement. */
+    noPadding?: boolean;
 };
